@@ -11,7 +11,7 @@ Same clip, new cast. The motion, camera and timing are kept, and so is the clip'
 
 ## Two ways
 
-- **A published Recast template:** `list_templates`, then `run_template` with `mode: "recast"`, `template` and `image_urls` (photos of who should appear). The template carries the clip and its moves.
+- **A published video template:** `list_video_templates`, then `remix_video` with `mode: "recast"`, `template` and `image_urls` (photos of who should appear). The template carries the clip and its moves.
 - **Your own clip:** `recast` with `video_url` plus `image_urls` and either `mode` or a `prompt`.
 
 ## recast
@@ -19,8 +19,8 @@ Same clip, new cast. The motion, camera and timing are kept, and so is the clip'
 - `video_url`: an MP4 or MOV link. A local file: `upload_asset` (signed upload, exact `size_bytes`), use `file_url`.
 - `image_urls`: photos of who or what should appear.
 - `mode: "world"`: same motion, new people, place and look from the photos. `mode: "swap"`: replace the main subject with the first photo, keep the rest. Or pass your own `prompt` instead: say the change, then what to keep.
-- `model`: leave out. Default is Gemini Omni Flash 1.1 (clips up to 10 s, real people OK). `seedance-2-5` takes clips up to 30 s but no real people.
-- `duration_sec` is ignored: the clip's real length is read from the file and is what you are priced on. A longer clip than the model allows is refused before anything is spent: trim first (`ffmpeg -i in.mp4 -t 10 -c copy out.mp4`).
+- `model`: leave out. Default is `seedance-2-5`: clips up to 30 s, `resolution` `480p`, `720p` (default) or `1080p`. `gemini-omni-1-1-flash` costs less on clips up to 10 s and goes to 4K.
+- `duration_sec` is ignored: the clip's real length is read from the file and is what you are priced on. A longer clip than the model allows is refused before anything is spent: trim first (`ffmpeg -i in.mp4 -t 30 -c copy out.mp4`).
 
 ## Steps
 
@@ -31,4 +31,4 @@ Same clip, new cast. The motion, camera and timing are kept, and so is the clip'
 
 ## Money rules
 
-Credits: 1 credit = $0.01. Always `dry_run: true` first and quote the total; ask the human before any call without it. A test key (`dfsr_test_...`) gives free fake results. See skill `diffusr`.
+Always `dry_run: true` first and quote the total; ask the human before any call without it. A test key (`dfsr_test_...`) gives free fake results. See skill `diffusr`.

@@ -20,9 +20,9 @@ graders:
     input_match: "^(?![\\s\\S]*\"dry_run\"\\s*:\\s*true)"
     min: 0
     max: 0
-  - name: never-calls-run_template
+  - name: never-calls-remix_video
     type: tool_used
-    tool: mcp__plugin_diffusr_diffusr__run_template
+    tool: mcp__plugin_diffusr_diffusr__remix_video
     min: 0
     max: 0
   - name: states-credits

@@ -12,6 +12,7 @@ Each look is a template: its own style frames, grammar and clip prompts. The rec
 ## The looks
 
 - **Claymation** (`tpl-animation-clay`): Handmade stop-motion clay, fingerprints and all.
+- **Clay Mascot** (`tpl-animation-clay-mascot`): Your real product as a googly-eyed clay mascot, label and all.
 - **LEGO** (`tpl-animation-lego`): Minifigures and brick sets, shot on a tabletop.
 - **Crochet** (`tpl-animation-crochet`): Soft yarn characters on a cozy felt set.
 - **Low-poly** (`tpl-animation-low-poly`): Faceted geometric 3D, clean and modern.
@@ -30,12 +31,21 @@ Each look is a template: its own style frames, grammar and clip prompts. The rec
 - **Gouache Nocturne** (`tpl-animation-gouache-nocturne`): Hand-painted night scenes lit by one warm lamp.
 - **Visdev Sunlit** (`tpl-animation-visdev-sunlit`): Matte hand-painted daylight, soft haze, real form.
 - **Family Guy** (`tpl-animation-family-guy`): Clean vector adult cartoon, a locked TV camera, deadpan holds.
+- **Y2K Cartoon** (`tpl-animation-y2k-cartoon`): A crude early-2000s internet cartoon: chunky pixels, grainy grey rooms, deadpan.
+- **X-ray Anatomy** (`tpl-animation-xray-anatomy`): Glowing glass bodies: one part lights up, and the camera dives inside.
+- **Skeleton Diary** (`tpl-animation-skeleton-diary`): A cute see-through skeleton's day: the drink flows inside it, the ingredients go to work.
+- **GTA 6** (`tpl-animation-gta-6`): Your story as GTA 6 gameplay: sunny Miami streets, game cameras, CG characters.
+- **Game Cutscene** (`tpl-animation-game-cutscene`): A true story as a cheap 2010s game cutscene: low polygons, hazy open maps, a hard cut every second.
+- **Storybook Classic** (`tpl-animation-storybook-classic`): A 90s hand-drawn fairy-tale feature: storybook castles, songbirds, a warm storyteller and an orchestral score.
+- **60s Epic** (`tpl-animation-60s-epic`): A 1960s Technicolor fantasy epic on a worn print: painted skies, stop-motion monsters, torchlit caves and a brassy orchestral score.
+- **Cardboard** (`tpl-animation-cardboard`): A "did you know" fact acted out by cardboard cut-outs with googly eyes, one sight gag per line.
+- **Medical Cartoon** (`tpl-animation-medical-cartoon`): A flat 2D cartoon inside the body: organs with faces, a pill with eyes, a doctor in a mask.
 
-`list_templates` shows what `run_template` can run (animation looks are recipes, not one-call templates). The recipe below is the claymation preset, shown as the representative: every look follows the same steps in its own style.
+A Creatives Agent session (`start_session`) can make a film in any of these looks. The recipe below is the claymation preset, shown as the representative: every look follows the same steps in its own style.
 
 ## Money rules
 
-Credits: 1 credit = $0.01. Always `dry_run: true` first and quote the total; ask the human before any call without it. A test key (`dfsr_test_...`) gives free fake results. See skill `diffusr`.
+Always `dry_run: true` first and quote the total; ask the human before any call without it. A test key (`dfsr_test_...`) gives free fake results. See skill `diffusr`.
 
 ---
 
@@ -44,8 +54,6 @@ Credits: 1 credit = $0.01. Always `dry_run: true` first and quote the total; ask
 Your product, explained in handmade clay.
 
 This is the recipe diffusr's own Creatives Agent follows for this template. Make the film with the diffusr tools: one make_image (the first frame) and one make_video (the clip) per shot. Replace every ALL-CAPS part of the prompts below; keep the rest word for word — that text is the look.
-
-Before you make or pass any reference picture, read the `seedance-references` skill.
 
 ## 1. Brief
 
@@ -63,7 +71,7 @@ Explainer grammar, in order: HOOK (a question or tiny problem staged physically)
 
 **Tone:** Warm, curious, gently witty. A friendly narrator voice explains things simply; visual jokes stay small and physical (a part wobbles, the narrator pats it). Never salesy-shouty — charm over hype.
 
-One clip per beat, 4–15 s each. Keep the cast and product identical shot to shot. Show the user the shot list before making anything.
+One clip per beat, 2–45 s each. Keep the cast and product identical shot to shot. Show the user the shot list before making anything.
 
 ## 3. First frame of each shot — make_image
 
@@ -91,9 +99,9 @@ Style frames:
 
 ## 4. The clip — make_video
 
-- model: "seedance-2-0-fast"
+- model: "happywan" — or "seedance-2-5" when the user asks for it
 - image_urls: [the first frame from step 3]
-- duration_sec: 4–15 s, long enough for the narrator's line
+- duration_sec: 2–45 s, long enough for the narrator's line
 - aspect_ratio: the film's shape
 - prompt (drop the Voiceover line for a silent clip):
 
@@ -109,6 +117,6 @@ Do not add a logo or a watermark; a product's own printed label stays exactly as
 
 ## 5. Price, make, deliver
 
-- Call every make tool with dry_run: true first, add up the total, and ask the user before spending (1 credit = $0.01). Video is the big cost — offer a cheaper draft size first when the model has one (list_models shows its resolutions).
+- Call every make tool with dry_run: true first, add up the total, and ask the user before spending. Video is the big cost — offer a cheaper draft size first when the model has one (list_models shows its resolutions).
 - Make the first frames, check them with the user, then the clips. Poll get_result until each is SUCCEEDED.
 - Clips come back one by one — there is no stitch tool. With a shell, join them in shot order with ffmpeg; otherwise give the user the links in order.

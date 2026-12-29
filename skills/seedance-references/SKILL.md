@@ -65,7 +65,10 @@ diffusr's templates spell all of this out step by step: the Talking head and Pod
 | seedance-2-0-fast | 9 | 3 | 4–15 s | shot numbers: "Shot 1: …" |
 | seedance-2-0 | 9 | 3 | 4–15 s | shot numbers: "Shot 1: …" |
 | seedance-2-5 | 30 | 10 | 4–30 s | timestamps: "0s-4s: …" |
+| seedance-2-5-flash | 30 | 10 | 4–30 s | timestamps: "0s-4s: …" |
+| seedance-2-6 | 30 | 10 | 4–30 s | timestamps: "0s-4s: …" |
+| seedance-2-6-flash | 10 | 5 | 4–30 s | timestamps: "0s-4s: …" |
 
 - Pictures: 300–6000 px on each side, aspect ratio between 0.4 and 2.5 — a small thumbnail is refused. upload_asset: images 25 MB, audio 50 MB.
-- Voice clips: 5–10 s each works best; seedance-2-5 takes up to 30 s of them in total.
+- Voice clips: 5–10 s each works best; seedance-2-5 and seedance-2-5-flash take up to 30 s of them in total.
 - People: AI-generated people (make_image) work. A photo of a real person can be refused by the provider's content check.

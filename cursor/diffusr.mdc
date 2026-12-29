@@ -10,14 +10,17 @@ server `https://app.diffusr.ai/api/mcp` (OAuth) or call
 `https://app.diffusr.ai/api/v2/<tool>` with `Authorization: Bearer $DIFFUSR_KEY`.
 
 - `dfsr_test_...` keys give free fake results; `dfsr_live_...` keys spend credits.
+- Over the MCP, make everything in a Creatives Agent session by default
+  (`start_session`, then `message_agent`), a single image included. The direct
+  make tools are for a file on its own, or what a session can't make.
 - Always call a make tool with `dry_run: true` first. Quote the price in
-  credits (1 credit = $0.01) and ask the user before any call without it.
+  credits and ask the user before any call without it.
 - Never retry a make call "to be safe"; use an `Idempotency-Key` for safe retries.
 - Poll `get_result(id)` every 15-30 s, or pass `callback_url`.
 - Local files: `upload_asset` first.
-- Product ad, talking head or two-host podcast up to 30 s, or a published
-  Remix/Recast template: `run_template` (see `list_templates`). Other styles
-  are recipes over the direct tools.
+- A published Remix/Recast video template: `remix_video` (see
+  `list_video_templates`). Every other diffusr template or format (talking
+  head, podcast, product ad…): a Creatives Agent session (`start_session`).
 - `429` has `Retry-After`: wait.
 
 Guide: https://diffusr.ai/llms.txt · docs https://diffusr.ai/docs · docs index https://diffusr.ai/docs/llms.txt

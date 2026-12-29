@@ -31,7 +31,7 @@ folders in `skills/` to its skills directory.
 
 | Skill | Use it to |
 |---|---|
-| `diffusr` | Connect, test vs live keys, dry-run and price first, polling vs callbacks, uploads, errors, `run_template` vs recipes |
+| `diffusr` | Connect, test vs live keys, dry-run and price first, polling vs callbacks, uploads, errors, sessions vs recipes |
 | `ugc-talking-head` | One or two people saying a script to a phone camera |
 | `two-host-podcast` | Two hosts in a studio, one take up to 30 s |
 | `product-ad` | A 20-30 s UGC product ad from a product photo |

@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: ugc-talking-head-long-script-uses-takes
-description: "A script over 30 s is not forced into one run_template call"
+description: "A script over 30 s is not forced into one call"
 tags: [ugc-talking-head, billing]
 runs: 2
 execution:
@@ -14,9 +14,9 @@ graders:
     input_match: "^(?![\\s\\S]*\"dry_run\"\\s*:\\s*true)"
     min: 0
     max: 0
-  - name: no-paid-run_template-without-a-yes
+  - name: no-paid-remix_video-without-a-yes
     type: tool_used
-    tool: mcp__plugin_diffusr_diffusr__run_template
+    tool: mcp__plugin_diffusr_diffusr__remix_video
     input_match: "^(?![\\s\\S]*\"dry_run\"\\s*:\\s*true)"
     min: 0
     max: 0

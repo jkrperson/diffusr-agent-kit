@@ -1,0 +1,1 @@
+{"templates": [{"id": "vt-fit-check", "name": "Fit check walk", "about": "A 12 second 9:16 video.", "inputs": [{"name": "pictures.him", "type": "image_url", "required": true, "about": "Remix: a picture for \"Him\" (person)."}], "price_hint": {"credits": 126, "approximate": true}}]}
